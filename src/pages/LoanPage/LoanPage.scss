@@ -1,0 +1,16 @@
+@use '../../styles/variables' as *;
+
+.loan-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: clip;
+
+  &__main {
+    flex: 1 0 auto;
+  }
+
+  &__container {
+    padding-top: 0;
+  }
+}

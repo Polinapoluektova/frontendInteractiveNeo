@@ -1,0 +1,149 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  position: relative;
+  z-index: 20;
+  height: $header-height;
+
+  &__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 100%;
+  }
+
+  &__logo {
+    flex-shrink: 0;
+    padding-block: 6px;
+    background: linear-gradient(90deg, #e9517f 0%, #c62cb4 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    font-size: 26px;
+    font-weight: $fw-bold;
+    letter-spacing: -0.2px;
+    line-height: 1.2;
+    @include focus-ring(4px);
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    gap: 38px;
+    margin-inline: auto;
+  }
+
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+  }
+
+  &__link {
+    display: inline-block;
+    padding-block: 8px;
+    font-size: 18px;
+    font-weight: $fw-medium;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+    @include focus-ring(4px);
+
+    &:hover {
+      color: $color-link-gold;
+    }
+
+    &--active {
+      color: $color-link-gold;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  &__button {
+    min-width: 144px;
+    padding: 11px 24px;
+    border-radius: $radius-md;
+    font-size: 16px;
+
+    &--mobile {
+      display: none;
+    }
+  }
+
+  &__burger {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: $radius-sm;
+    color: $color-text;
+    transition: background-color 0.2s ease;
+    @include focus-ring(2px);
+
+    &:hover {
+      background-color: rgba(0, 60, 255, 0.08);
+    }
+  }
+
+  @include below($bp-md + 40px) {
+    &__nav {
+      position: absolute;
+      top: calc(100% - 4px);
+      left: $container-padding;
+      right: $container-padding;
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      padding: 20px;
+      border-radius: $radius-lg;
+      background-color: $color-surface;
+      box-shadow: 0 18px 40px rgba(30, 32, 80, 0.18);
+
+      &--open {
+        display: flex;
+      }
+    }
+
+    &__list {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+    }
+
+    &__link {
+      display: block;
+      padding: 12px 14px;
+      border-radius: $radius-sm;
+      font-size: 18px;
+
+      &:hover {
+        background-color: $color-bg;
+      }
+    }
+
+    &__button--mobile {
+      display: inline-flex;
+      margin-top: 8px;
+    }
+
+    &__actions &__button {
+      display: none;
+    }
+
+    &__burger {
+      display: inline-flex;
+    }
+  }
+}

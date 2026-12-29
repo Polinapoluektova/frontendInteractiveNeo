@@ -1,0 +1,94 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &__item {
+    border: 1px solid $color-border-soft;
+    border-radius: 16px;
+    background-color: $color-surface;
+    box-shadow: $shadow-card;
+    transition:
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+
+    &--open {
+      border-color: rgba(123, 116, 84, 0.35);
+      box-shadow: $shadow-card-hover;
+    }
+  }
+
+  &__heading {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  &__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 20px 24px;
+    color: $color-text;
+    font-size: 17px;
+    font-weight: $fw-bold;
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 16px;
+    @include focus-ring(-2px);
+  }
+
+  &__title {
+    min-width: 0;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    color: $color-accent;
+    transition: transform 0.2s ease;
+  }
+
+  &__item--open &__icon {
+    transform: rotate(180deg);
+  }
+
+  &__panel {
+    padding: 0 24px 22px;
+    animation: accordion-panel-appear 0.2s ease both;
+  }
+
+  &__content {
+    color: $color-text-soft;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  @include below($bp-sm) {
+    &__trigger {
+      padding: 16px 18px;
+      font-size: 16px;
+    }
+
+    &__panel {
+      padding: 0 18px 18px;
+    }
+  }
+}
+
+@keyframes accordion-panel-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

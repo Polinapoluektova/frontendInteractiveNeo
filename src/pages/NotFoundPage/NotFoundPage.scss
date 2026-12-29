@@ -1,0 +1,85 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.not-found {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 32px 20px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(218, 225, 236, 0.9) 0%, rgba(218, 225, 236, 0) 45%),
+    radial-gradient(circle at 85% 80%, rgba(250, 239, 224, 0.95) 0%, rgba(250, 239, 224, 0) 50%),
+    $color-bg;
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 560px;
+    padding: 48px 40px 52px;
+    border-radius: $radius-xl;
+    background-color: $color-surface;
+    box-shadow: $shadow-panel;
+    text-align: center;
+  }
+
+  &__logo {
+    background: linear-gradient(90deg, #e9517f 0%, #c62cb4 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    font-size: 26px;
+    font-weight: $fw-bold;
+    line-height: 1.2;
+    @include focus-ring(4px);
+  }
+
+  &__code {
+    margin-top: 24px;
+    font-size: clamp(84px, 18vw, 132px);
+    font-weight: $fw-bold;
+    line-height: 1;
+    letter-spacing: -2px;
+    background: linear-gradient(135deg, $color-primary 0%, $color-violet 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  &__title {
+    margin-top: 12px;
+    font-size: 32px;
+    font-weight: $fw-bold;
+    line-height: 1.2;
+  }
+
+  &__text {
+    max-width: 420px;
+    margin-top: 14px;
+    color: $color-text-muted;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  &__button {
+    margin-top: 30px;
+    padding: 14px 28px;
+  }
+
+  @include below($bp-sm) {
+    &__card {
+      padding: 36px 22px 38px;
+      border-radius: 28px;
+    }
+
+    &__title {
+      font-size: 26px;
+    }
+
+    &__button {
+      width: 100%;
+    }
+  }
+}

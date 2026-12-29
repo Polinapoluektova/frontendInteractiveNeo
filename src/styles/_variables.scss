@@ -1,0 +1,59 @@
+// Design tokens extracted from the NeoBank Figma mockup ("Loan page" frame, 1728px).
+
+// Palette
+$color-bg: #f5f4ff;
+$color-surface: #ffffff;
+$color-text: #000000;
+$color-text-soft: #1f1f24;
+$color-text-muted: #6b6b78;
+$color-primary: #003cff;
+$color-primary-hover: #0031d6;
+$color-primary-active: #0027ad;
+$color-accent: #7b7454;
+$color-accent-soft: #b2a35f;
+$color-border: #dedde6;
+$color-border-soft: #ebeaf3;
+$color-input-bg: #f9f5e3;
+$color-input-border: #ece5cd;
+$color-placeholder: #97917f;
+$color-danger: #dc3a2b;
+$color-success: #2e9e44;
+$color-footer-bg: #e7e7e7;
+$color-card-light: #eaecee;
+$color-card-blue: #a3b0c5;
+$color-violet: #5b2ee5;
+$color-step-bg: #e3e3e1;
+$color-link-gold: #b2a35f;
+
+// Typography
+$font-family-base: 'Ubuntu', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+$fw-regular: 400;
+$fw-medium: 500;
+$fw-bold: 700;
+
+// Layout
+$container-width: 1308px;
+$container-padding: 24px;
+$header-height: 92px;
+
+// Radii
+$radius-xs: 6px;
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 24px;
+$radius-xl: 36px;
+$radius-pill: 999px;
+
+// Breakpoints
+$bp-xxl: 1440px;
+$bp-xl: 1200px;
+$bp-lg: 1024px;
+$bp-md: 860px;
+$bp-sm: 640px;
+$bp-xs: 480px;
+
+// Elevation
+$shadow-card: 0 4px 14px rgba(38, 40, 70, 0.1);
+$shadow-card-hover: 0 14px 28px rgba(38, 40, 70, 0.16);
+$shadow-panel: 0 10px 28px rgba(60, 62, 110, 0.1);
+$shadow-hero: 0 12px 28px rgba(120, 125, 165, 0.22);
