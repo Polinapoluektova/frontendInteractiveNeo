@@ -1,0 +1,82 @@
+@use 'variables' as *;
+
+@mixin container {
+  width: 100%;
+  max-width: $container-width + $container-padding * 2;
+  margin-inline: auto;
+  padding-inline: $container-padding;
+}
+
+@mixin below($breakpoint) {
+  @media (max-width: $breakpoint) {
+    @content;
+  }
+}
+
+@mixin focus-ring($offset: 2px) {
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: $offset;
+  }
+}
+
+@mixin card-lift {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-card-hover;
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@mixin form-control-base {
+  display: block;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid $color-input-border;
+  border-radius: $radius-sm;
+  background-color: $color-input-bg;
+  color: $color-text;
+  font-size: 15px;
+  line-height: 38px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+
+  &::placeholder {
+    color: $color-placeholder;
+    opacity: 1;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: #d9d0b4;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $color-violet;
+    background-color: #fdfbf1;
+    box-shadow: 0 0 0 3px rgba(91, 46, 229, 0.14);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+}

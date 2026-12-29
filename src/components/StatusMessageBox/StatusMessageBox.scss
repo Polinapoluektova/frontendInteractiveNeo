@@ -1,0 +1,48 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.status-message {
+  padding: 13px 24px 14px;
+  border: 1px solid #a79cf2;
+  border-radius: $radius-sm;
+  background-color: rgba(255, 255, 255, 0.22);
+  text-align: center;
+  animation: status-message-appear 0.3s ease both;
+
+  &__title {
+    font-size: 18px;
+    font-weight: $fw-bold;
+    line-height: 1.3;
+  }
+
+  &__text {
+    margin-top: 5px;
+    font-size: 14px;
+    line-height: 1.35;
+    color: $color-text-soft;
+  }
+
+  @include below($bp-sm) {
+    padding: 16px;
+
+    &__title {
+      font-size: 16px;
+    }
+
+    &__text {
+      font-size: 13px;
+    }
+  }
+}
+
+@keyframes status-message-appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

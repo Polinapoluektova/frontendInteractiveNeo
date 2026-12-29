@@ -1,0 +1,248 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.hero {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 398px;
+  padding: 46px 40px 40px;
+  border-radius: 40px;
+  background: linear-gradient(
+    180deg,
+    #d9e0eb 0%,
+    #dbe1ec 32%,
+    #e9e7e6 52%,
+    #f5ede2 70%,
+    #faefe0 86%,
+    #fbefe0 100%
+  );
+  box-shadow: $shadow-hero;
+  overflow: hidden;
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  &__title {
+    color: #ffffff;
+    font-size: clamp(32px, 3.35vw, 48px);
+    font-weight: $fw-bold;
+    line-height: 1.15;
+    letter-spacing: -0.2px;
+  }
+
+  &__text {
+    max-width: 500px;
+    margin-top: 42px;
+    color: $color-text-soft;
+    font-size: 16px;
+    line-height: 1.32;
+  }
+
+  &__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 84px;
+    margin-top: 30px;
+  }
+
+  &__stat {
+    max-width: 220px;
+  }
+
+  &__stat-title {
+    font-size: 20px;
+    font-weight: $fw-bold;
+    line-height: 1.2;
+  }
+
+  &__stat-caption {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  &__button {
+    margin-top: 30px;
+    padding: 14px 24px;
+  }
+
+  &__visual {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 378px;
+    padding-top: 34px;
+    margin-right: 82px;
+  }
+
+  @include below($bp-xl) {
+    padding: 40px 32px;
+
+    &__visual {
+      flex-basis: 330px;
+      padding-top: 28px;
+      margin-right: 8px;
+    }
+
+    &__stats {
+      gap: 20px 48px;
+    }
+  }
+
+  @include below($bp-lg) {
+    flex-direction: column;
+    gap: 28px;
+    padding: 36px 28px 32px;
+
+    &__text {
+      margin-top: 24px;
+    }
+
+    &__visual {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      padding-top: 0;
+      margin-right: 0;
+    }
+  }
+
+  @include below($bp-sm) {
+    gap: 24px;
+    padding: 28px 20px 24px;
+    border-radius: 28px;
+
+    &__title {
+      font-size: 32px;
+    }
+
+    &__text {
+      margin-top: 18px;
+    }
+
+    &__stats {
+      gap: 18px 32px;
+      margin-top: 24px;
+    }
+
+    &__stat-title {
+      font-size: 18px;
+    }
+
+    &__button {
+      width: 100%;
+      margin-top: 24px;
+    }
+  }
+}
+
+// все отступы и размеры дочерних элементов заданы в em (1em = 10px при базовом размере).
+// карточка масштабируется за счёт изменения font-size.
+.hero-card {
+  position: relative;
+  width: 37.8em;
+  max-width: 100%;
+  aspect-ratio: 378 / 225;
+  border-radius: 1.6em;
+  overflow: hidden;
+  background-color: #03040a;
+  box-shadow: 0 1.8em 3em rgba(24, 28, 70, 0.32);
+  color: #ffffff;
+  font-size: 10px;
+  line-height: 1;
+
+  &__art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__number,
+  &__holder,
+  &__valid-label,
+  &__valid-value {
+    position: absolute;
+    white-space: nowrap;
+    text-shadow: 0 1px 6px rgba(2, 6, 20, 0.55);
+
+    > span {
+      display: inline-block;
+      line-height: 1;
+    }
+  }
+
+  &__number {
+    top: 8.4em;
+    left: 2.3em;
+
+    > span {
+      font-size: 2.55em;
+      font-weight: $fw-regular;
+      letter-spacing: 0.035em;
+      color: rgba(255, 255, 255, 0.96);
+    }
+  }
+
+  &__holder {
+    bottom: 3.7em;
+    left: 2.2em;
+
+    > span {
+      font-size: 1.7em;
+      color: rgba(255, 255, 255, 0.92);
+    }
+  }
+
+  &__valid-label {
+    top: 16.6em;
+    left: 22.8em;
+
+    > span {
+      font-size: 0.95em;
+      color: rgba(255, 255, 255, 0.8);
+    }
+  }
+
+  &__valid-value {
+    top: 18.7em;
+    left: 22.8em;
+
+    > span {
+      font-size: 1.55em;
+      color: rgba(255, 255, 255, 0.94);
+    }
+  }
+
+  &__knob {
+    position: absolute;
+    right: 3.4em;
+    bottom: 2.5em;
+    width: 3em;
+    height: 3em;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 28%, #f1dcd6 0%, #d9b9b3 48%, #b4908c 100%);
+    box-shadow:
+      -0.6em 0.1em 0 rgba(108, 82, 86, 0.55),
+      0 0 0.9em rgba(0, 0, 0, 0.35);
+    opacity: 0.94;
+  }
+
+  @include below($bp-xl) {
+    font-size: 8.8px;
+  }
+
+  @include below($bp-lg) {
+    font-size: 10px;
+  }
+
+  @include below($bp-sm) {
+    font-size: clamp(6.4px, calc((100vw - 88px) / 38.4), 10px);
+  }
+}

@@ -1,0 +1,80 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.steps {
+  margin-top: 96px;
+  scroll-margin-top: 24px;
+
+  &__title {
+    font-size: 30px;
+    font-weight: $fw-bold;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+    margin-top: 30px;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 42px;
+    padding-right: 76px;
+  }
+
+  &__number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    margin-left: 4px;
+    border-radius: 50%;
+    background-color: $color-step-bg;
+    font-size: 18px;
+    font-weight: $fw-bold;
+    line-height: 1;
+  }
+
+  &__line {
+    flex: 1 1 auto;
+    height: 2px;
+    background-color: #d6d6d2;
+  }
+
+  &__text {
+    max-width: 340px;
+    margin: 14px auto 0;
+    font-size: 15px;
+    font-weight: $fw-medium;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  @include below($bp-md) {
+    margin-top: 56px;
+
+    &__title {
+      font-size: 26px;
+    }
+
+    &__list {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+      margin-top: 24px;
+    }
+
+    &__head {
+      padding-right: 24px;
+    }
+
+    &__text {
+      margin-top: 8px;
+    }
+  }
+}

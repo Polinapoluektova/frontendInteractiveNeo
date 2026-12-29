@@ -1,0 +1,14 @@
+@use '../../styles/variables' as *;
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  color: $color-text;
+  font-size: 15px;
+  font-weight: $fw-medium;
+  line-height: 1.4;
+
+  &__required {
+    color: #d63a2c;
+  }
+}

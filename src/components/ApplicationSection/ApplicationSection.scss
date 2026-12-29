@@ -1,0 +1,11 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.application {
+  margin-top: 34px;
+  scroll-margin-top: 24px;
+
+  @include below($bp-md) {
+    margin-top: 32px;
+  }
+}
